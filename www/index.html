@@ -150,6 +150,18 @@
       footer p{margin:4px 0}
       .ref-list{font-size:.9rem;color:var(--ink-soft)}
       .ref-list li{margin:4px 0}
+      /* ---------- studi kasus: tumpuk rapi di layar kecil ---------- */
+      @media(max-width:640px){
+        .kasus-table thead{display:none}
+        .kasus-table,.kasus-table tbody,.kasus-table tr,.kasus-table td{display:block;width:100%}
+        .kasus-table tr{padding:14px 0;border-bottom:1px solid var(--line)}
+        .kasus-table tr:last-child{border-bottom:none;padding-bottom:2px}
+        .kasus-table tr:first-child{padding-top:4px}
+        .kasus-table td{border-bottom:none;padding:2px 0}
+        .kasus-table td.kasus-susunan{color:var(--ink);line-height:1.5}
+        .kasus-table td.kasus-aksi{padding-top:10px}
+        .kasus-table td.kasus-aksi .preset-btn{width:100%;text-align:center}
+      }
     </style>
   </head>
   <body>
@@ -453,7 +465,7 @@
         <div class="card">
           <h3 class="serif" style="margin-top:0">Studi Kasus Hipotetikal</h3>
           <p style="color:var(--ink-soft);font-size:.93rem;margin-top:0">Kerjakan dulu dengan kertas, lalu periksa dengan kalkulator. Setiap kasus memuat pola penyelesaian yang berbeda sesuai Sub-CLO mata kuliah.</p>
-          <table class="data">
+          <table class="data kasus-table">
             <thead><tr><th>Kasus</th><th>Susunan Ahli Waris</th><th>Pola</th><th></th></tr></thead>
             <tbody id="kasusBody"></tbody>
           </table>
@@ -972,8 +984,8 @@ PRESETS.forEach(function(p,i){
   var susunan=Object.keys(p.set).map(function(id){return HMAP[id].name+(p.set[id]>1?" ("+p.set[id]+")":"")}).join(", ");
   var pola=p.nama.replace("Kasus ","");
   var tr=document.createElement("tr");
-  tr.innerHTML="<td><b>Kasus "+(i+1)+"</b><br/><span style='color:var(--ink-soft);font-size:.85rem'>Tirkah "+fmtRp(p.harta)+"</span></td><td>"+susunan+"</td><td><span class='tag gold'>"+pola+"</span></td>";
-  var td=document.createElement("td");
+  tr.innerHTML="<td><b>Kasus "+(i+1)+"</b><br/><span style='color:var(--ink-soft);font-size:.85rem'>Tirkah "+fmtRp(p.harta)+"</span></td><td class='kasus-susunan'>"+susunan+"</td><td><span class='tag gold'>"+pola+"</span></td>";
+  var td=document.createElement("td");td.className="kasus-aksi";
   var b=document.createElement("button");b.type="button";b.className="preset-btn";b.textContent="Buka di Kalkulator";
   b.addEventListener("click",function(){goTab("kalkulator");loadPreset(p)});
   td.appendChild(b);tr.appendChild(td);kasusBody.appendChild(tr);
