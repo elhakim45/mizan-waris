@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Aplikasi Hukum Waris</title>
+    <title>Mizan Mawaris</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -150,6 +150,24 @@
       footer p{margin:4px 0}
       .ref-list{font-size:.9rem;color:var(--ink-soft)}
       .ref-list li{margin:4px 0}
+
+      /* ---------- tugas kelas & identitas ---------- */
+      .form-grid{display:grid;gap:4px 14px}
+      @media(min-width:720px){.form-grid{grid-template-columns:1fr 1fr}}
+      .status-line{font-size:.9rem;font-weight:600;margin:8px 0 0;min-height:1.2em}
+      .status-line.ok{color:var(--green)}
+      .status-line.err{color:var(--red)}
+      .pin-wrap{max-width:420px}
+      .rekap-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;background:var(--bg)}
+      .rekap-item .rhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+      .rekap-item .rhead b{font-size:1rem}
+      .rekap-item .rmeta{color:var(--ink-soft);font-size:.85rem}
+      .rekap-item .rskor{margin-left:auto;font-weight:800;color:var(--green)}
+      .rekap-item details{margin-top:8px}
+      .rekap-item summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--green);min-height:32px}
+      .rekap-item ul{margin:6px 0 2px;padding-left:20px;font-size:.88rem}
+      .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      .btn-row .btn{width:auto}
       /* ---------- pemberitahuan pembaruan ---------- */
       .update-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--green);color:#fff;border-radius:var(--radius);padding:14px 18px;margin-top:18px;box-shadow:var(--shadow)}
       .update-banner[hidden]{display:none}
@@ -177,7 +195,7 @@
   <body>
     <div class="wrap">
       <div class="update-banner" id="updateBanner" role="status" hidden>
-        <div class="ub-text"><b>Versi baru tersedia!</b> <span id="updateText">Versi terbaru Mizan Waris sudah dirilis.</span></div>
+        <div class="ub-text"><b>Versi baru tersedia!</b> <span id="updateText">Versi terbaru Mizan Mawaris sudah dirilis.</span></div>
         <div class="ub-actions">
           <a class="btn ub-btn" id="updateLink" href="https://github.com/elhakim45/mizan-waris/releases/latest" target="_blank" rel="noopener">Unduh Pembaruan</a>
           <button class="ub-close" id="updateClose" type="button" aria-label="Tutup pemberitahuan pembaruan">✕</button>
@@ -185,8 +203,8 @@
       </div>
 
       <header class="hero">
-        <div class="kicker">Media Pembelajaran Fikih Waris</div>
-        <h1>Belajar &amp; Menghitung Waris Sesuai Syariat</h1>
+        <div class="kicker">Mizan Mawaris · Media Pembelajaran Fikih Waris</div>
+        <h1>Mizan Mawaris</h1>
         <p class="lede">Pelajari asas, rukun, dan bagian setiap ahli waris, lalu latih perhitungan faraidh langkah demi langkah — lengkap dengan hijab, asobah, aul, radd, dan kasus-kasus khusus.</p>
         <div class="meta">
           <span class="chip">Mata Kuliah <b>Fikih Waris</b></span>
@@ -198,15 +216,15 @@
 
       <nav class="tabs" aria-label="Navigasi utama">
         <div class="tabs-in" role="tablist">
-          <button class="tab-btn" role="tab" aria-selected="true" data-tab="materi">📖 Materi</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="kalkulator">🧮 Kalkulator Waris</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="wasiat">📜 Wasiat</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="latihan">✍️ Latihan &amp; Kasus</button>
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="kalkulator">🧮 Kalkulator</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="materi">📖 Materi</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="latihan">✍️ Soal Latihan</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tugas">🎓 Tugas Kelas</button>
         </div>
       </nav>
 
       <!-- ================= MATERI ================= -->
-      <section class="panel active" id="panel-materi" role="tabpanel">
+      <section class="panel" id="panel-materi" role="tabpanel">
         <details class="module" open>
           <summary>
             <span class="num">1</span>
@@ -387,7 +405,7 @@
       </section>
 
       <!-- ================= KALKULATOR ================= -->
-      <section class="panel" id="panel-kalkulator" role="tabpanel">
+      <section class="panel active" id="panel-kalkulator" role="tabpanel">
         <div class="card">
           <h3 class="serif" style="margin:0 0 4px">Contoh Kasus</h3>
           <p style="margin:0 0 10px;color:var(--ink-soft);font-size:.92rem">Muat salah satu kasus untuk melihat pola penyelesaiannya, atau susun sendiri pada formulir di bawah.</p>
@@ -429,10 +447,7 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- ================= WASIAT ================= -->
-      <section class="panel" id="panel-wasiat" role="tabpanel">
+      <div id="wasiatBlock" style="margin-top:16px">
         <div class="calc-grid">
           <div class="card" style="margin:0">
             <h3 class="serif" style="margin-top:0">Kalkulator Batas Wasiat</h3>
@@ -468,17 +483,34 @@
             </ul>
           </div>
         </div>
+      </div>
       </section>
 
       <!-- ================= LATIHAN ================= -->
       <section class="panel" id="panel-latihan" role="tabpanel">
+        <div class="card" id="identitasCard">
+          <h3 class="serif" style="margin-top:0">Identitas Mahasiswa</h3>
+          <p style="color:var(--ink-soft);font-size:.93rem;margin-top:0">Untuk latihan bebas, kolom kode tugas boleh dikosongkan. Bila mengerjakan tugas dari dosen, isi nama lengkap, NIM, kelas, dan kode tugas, lalu periksa kodenya sebelum mulai. Setiap sesi berisi <b>10 soal acak</b> dari bank 100 soal, dengan pilihan jawaban yang diacak.</p>
+          <div class="form-grid">
+            <div><label class="flabel" for="mNama">Nama lengkap</label><input type="text" id="mNama" autocomplete="name" placeholder="Nama lengkap mahasiswa" /></div>
+            <div><label class="flabel" for="mNim">NIM</label><input type="text" id="mNim" inputmode="numeric" placeholder="Nomor induk mahasiswa" /></div>
+            <div><label class="flabel" for="mKelas">Kelas</label><input type="text" id="mKelas" placeholder="mis. 5A / Kelas A" /></div>
+            <div><label class="flabel" for="mKode">Kode tugas (dari dosen)</label><input type="text" id="mKode" placeholder="Kosongkan untuk latihan bebas" /></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="btnCekKode" type="button">Periksa Kode</button>
+            <button class="btn btn-primary" id="btnMulai" type="button" style="width:auto">Mulai Latihan — 10 Soal Acak</button>
+          </div>
+          <p class="status-line" id="kodeStatus" aria-live="polite"></p>
+        </div>
         <div class="score-box" id="scoreBox">
           <div class="big" id="scoreText"></div>
           <div id="scoreMsg"></div>
-          <button class="btn btn-ghost" id="btnUlang" type="button" style="margin-top:12px">Ulangi Latihan</button>
+          <div id="kirimStatus" style="font-size:.9rem;margin-top:6px"></div>
+          <button class="btn btn-ghost" id="btnUlang" type="button" style="margin-top:12px">Soal Baru (Acak Ulang)</button>
         </div>
-        <div id="quizBox"></div>
-        <button class="btn btn-primary" id="btnNilai" type="button" style="margin-bottom:20px">Lihat Nilai</button>
+        <div id="quizBox"><div class="empty card">Tekan <b>Mulai Latihan</b> untuk memuat 10 soal acak dari bank 100 soal.</div></div>
+        <button class="btn btn-primary" id="btnNilai" type="button" style="margin-bottom:20px" disabled>Selesai &amp; Lihat Nilai</button>
 
         <div class="card">
           <h3 class="serif" style="margin-top:0">Studi Kasus Hipotetikal</h3>
@@ -490,14 +522,102 @@
         </div>
       </section>
 
+      <!-- ================= TUGAS KELAS ================= -->
+      <section class="panel" id="panel-tugas" role="tabpanel">
+        <div class="card" id="pinCard">
+          <h3 class="serif" style="margin-top:0">Tugas Kelas — Khusus Dosen</h3>
+          <p style="color:var(--ink-soft);font-size:.93rem">Tab ini dikunci PIN khusus dosen. Mahasiswa mengerjakan tugas lewat tab <b>Soal Latihan</b> dengan kode tugas — rekap jawaban hanya tampil di sini setelah PIN dimasukkan.</p>
+          <div class="pin-wrap">
+            <div id="pinSetup" hidden>
+              <p style="font-size:.93rem">Belum ada PIN dosen. Buat PIN 4–6 digit — PIN hanya disimpan sebagai hash SHA-256, tidak pernah ditampilkan lagi.</p>
+              <label class="flabel" for="pinBaru">PIN baru (4–6 digit)</label>
+              <input type="password" id="pinBaru" inputmode="numeric" autocomplete="new-password" maxlength="6" />
+              <label class="flabel" for="pinBaru2">Ulangi PIN baru</label>
+              <input type="password" id="pinBaru2" inputmode="numeric" autocomplete="new-password" maxlength="6" />
+              <button class="btn btn-primary" id="btnBuatPin" type="button" style="margin-top:14px">Buat PIN Dosen</button>
+            </div>
+            <div id="pinUnlock" hidden>
+              <label class="flabel" for="pinMasuk">Masukkan PIN dosen</label>
+              <input type="password" id="pinMasuk" inputmode="numeric" autocomplete="current-password" maxlength="6" />
+              <button class="btn btn-primary" id="btnBukaPin" type="button" style="margin-top:14px">Buka Tugas Kelas</button>
+            </div>
+            <p class="status-line" id="pinMsg" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div id="tugasContent" hidden>
+          <div class="card">
+            <h3 class="serif" style="margin-top:0">Buat Kode Tugas</h3>
+            <p style="color:var(--ink-soft);font-size:.93rem;margin-top:0">Bagikan kode ini kepada mahasiswa. Mereka mengisinya di tab Soal Latihan sebelum mengerjakan — jawaban dan skor mereka terkirim otomatis ke rekap di bawah.</p>
+            <div class="form-grid">
+              <div><label class="flabel" for="tKode">Kode tugas</label><input type="text" id="tKode" placeholder="mis. WARIS-01" /></div>
+              <div><label class="flabel" for="tJudul">Judul / keterangan tugas</label><input type="text" id="tJudul" placeholder="mis. Latihan Faraidh Kelas A" /></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnBuatKode" type="button" style="width:auto">Buat Kode Tugas</button>
+              <button class="btn btn-ghost" id="btnKunci" type="button">Kunci</button>
+              <button class="btn btn-ghost" id="btnToggleGantiPin" type="button">Ganti PIN</button>
+            </div>
+            <p class="status-line" id="tugasMsg" aria-live="polite"></p>
+            <div id="gantiPinBox" hidden>
+              <div class="form-grid">
+                <div><label class="flabel" for="pinLama">PIN lama</label><input type="password" id="pinLama" inputmode="numeric" maxlength="6" /></div>
+                <div><label class="flabel" for="pinGantiBaru">PIN baru (4–6 digit)</label><input type="password" id="pinGantiBaru" inputmode="numeric" maxlength="6" /></div>
+              </div>
+              <button class="btn btn-primary" id="btnGantiPin" type="button" style="margin-top:12px;width:auto">Simpan PIN Baru</button>
+              <p class="status-line" id="gantiPinMsg" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="serif" style="margin-top:0">Rekap Jawaban Mahasiswa</h3>
+            <p style="color:var(--ink-soft);font-size:.93rem;margin-top:0">Masukkan kode tugas untuk menampilkan jawaban mahasiswa dengan kode itu saja — jawaban dari kode lain tidak ikut tampil.</p>
+            <div class="form-grid">
+              <div><label class="flabel" for="rKode">Kode tugas</label><input type="text" id="rKode" placeholder="mis. WARIS-01" /></div>
+            </div>
+            <div class="btn-row"><button class="btn btn-primary" id="btnRekap" type="button" style="width:auto">Tampilkan Rekap</button></div>
+            <p class="status-line" id="rekapMsg" aria-live="polite"></p>
+            <div id="rekapList" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </section>
+
       <footer>
-        <p><b>Aplikasi Hukum Waris</b> — media pembelajaran mata kuliah Fikih Waris (HES3221250), Program Studi Hukum Ekonomi Syariah, Universitas Muhammadiyah Surakarta. Dosen pengampu: Fauzul Hanif Noor Athief, Lc., M.Sc.</p>
+        <p><b>Mizan Mawaris</b> — media pembelajaran mata kuliah Fikih Waris (HES3221250), Program Studi Hukum Ekonomi Syariah, Universitas Muhammadiyah Surakarta. Dosen pengampu: Fauzul Hanif Noor Athief, Lc., M.Sc.</p>
         <p>Hasil kalkulator bersifat alat bantu belajar berdasarkan kaidah jumhur; untuk perkara nyata, konsultasikan kepada Pengadilan Agama atau ahli faraidh.</p>
         <p class="ver-line">Versi aplikasi <b id="appVersion">1.0.2</b> · <button type="button" class="link-btn" id="btnCekUpdate">Periksa Pembaruan</button> <span id="updateStatus" aria-live="polite"></span></p>
       </footer>
     </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+/* ================================================================
+   FIREBASE_CONFIG — konfigurasi proyek Firebase "mizan-mawaris"
+   (Firestore asia-southeast1, paket Spark). Aplikasi tersambung
+   langsung ke Firestore; tidak ada mode pratinjau lokal.
+   Koleksi Firestore yang dipakai:
+     - "tugas"                : dokumen berkode tugas (ID = kode)
+     - "jawaban"              : jawaban mahasiswa terkirim
+     - "pengaturan/pin-dosen" : hash SHA-256 PIN dosen
+================================================================ */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB0SE6kwl1f1RpKW6wDY4s8nBvrvIficZQ",
+  authDomain: "mizan-mawaris.firebaseapp.com",
+  projectId: "mizan-mawaris",
+  storageBucket: "mizan-mawaris.firebasestorage.app",
+  messagingSenderId: "779777206972",
+  appId: "1:779777206972:web:4796870dd90e073099beb9"
+};
+var db = null;
+try {
+  if (FIREBASE_CONFIG.apiKey && window.firebase && window.firebase.firestore) {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.firestore();
+  }
+} catch (e) { db = null; }
+function fbSiap(){ return !!db; }
+
 /* ================= util pecahan ================= */
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
 function lcm(a,b){return a/gcd(a,b)*b}
@@ -1033,8 +1153,12 @@ document.getElementById("btnWasiat").addEventListener("click",function(){
   el.innerHTML=html;
 });
 
-/* ---------- kuis ---------- */
-var QUIZ=[
+/* ================================================================
+   BANK SOAL — 100 soal: 40 konsep fikih waris + 60 hitungan
+   faraidh berparameter. Setiap sesi mengambil 10 soal acak dan
+   mengacak urutan pilihan jawabannya.
+================================================================ */
+var CONCEPT = [
  {q:"Asas ijbari dalam hukum waris Islam berarti…",opts:["Ahli waris bebas menentukan bagiannya sendiri","Peralihan harta terjadi otomatis karena kematian dengan bagian yang ditentukan syariat","Pewaris boleh membagi hartanya semaunya lewat wasiat","Harta hanya boleh diwariskan kepada anak laki-laki"],a:1,exp:"Asas ijbari: kewarisan berlaku dengan sendirinya (ijbari) saat pewaris wafat, dan kadar bagian ahli waris telah ditetapkan Allah dalam Al-Qur'an — bukan kehendak pewaris atau ahli waris."},
  {q:"Manakah yang termasuk penghalang waris (mawani' al-irts)?",opts:["Memiliki banyak saudara","Pembunuhan terhadap pewaris","Berutang kepada pewaris","Tinggal di kota yang berbeda"],a:1,exp:"Penghalang waris yang disepakati antara lain pembunuhan, perbedaan agama, dan perbudakan (historis). Pembunuh tidak mewarisi korbannya berdasarkan hadis."},
  {q:"Seorang wafat meninggalkan istri dan dua anak laki-laki. Bagian istri adalah…",opts:["¼","⅓","⅛","½"],a:2,exp:"Istri mendapat ⅛ bila pewaris memiliki keturunan (QS. An-Nisa' 12). Tanpa keturunan, bagiannya ¼."},
@@ -1048,50 +1172,405 @@ var QUIZ=[
  {q:"Perkara waris bagi orang Islam di Indonesia menjadi kewenangan…",opts:["Pengadilan Negeri","Pengadilan Agama","Pengadilan Tata Usaha Negara","Mahkamah Konstitusi"],a:1,exp:"Pasal 49 UU 7/1989 jo. UU 3/2006: Pengadilan Agama berwenang memeriksa perkara waris orang Islam, dengan pedoman Kompilasi Hukum Islam Buku II."},
  {q:"Dalam muqasamah, kakek yang bersama saudara akan memilih…",opts:["Selalu ½ harta","Yang terbesar antara muqasamah, ⅓ sisa, atau ⅙ harta","Selalu terhalang oleh saudara","Bagian sama dengan ibu"],a:1,exp:"Menurut Syafi'iyah, kakek tidak menghalangi saudara. Kakek mengambil yang paling menguntungkan: berbagi seperti saudara laki-laki (muqasamah), ⅓ sisa harta, atau ⅙ seluruh harta bila ada dzawil furudh lain."}
 ];
-var quizBox=document.getElementById("quizBox");
-var jawaban={};
-QUIZ.forEach(function(item,qi){
-  var div=document.createElement("div");div.className="quiz-q";
-  var html='<div class="qnum">Soal '+(qi+1)+" dari "+QUIZ.length+'</div><h4>'+item.q+"</h4>";
-  item.opts.forEach(function(o,oi){html+='<button type="button" class="opt" data-q="'+qi+'" data-o="'+oi+'">'+o+"</button>"});
-  html+='<div class="explain" id="exp-'+qi+'"></div>';
-  div.innerHTML=html;quizBox.appendChild(div);
+CONCEPT.forEach(function(it){ if(!it.cat) it.cat = "Konsep Fikih Waris"; });
+CONCEPT = CONCEPT.concat([
+ {q:"Rukun kewarisan dalam Islam berjumlah…",opts:["Dua: pewaris dan harta","Tiga: muwarrits (pewaris), warits (ahli waris), dan mauruts (harta)","Empat, ditambah wasiat","Lima, ditambah hutang dan jenazah"],a:1,exp:"Rukun waris ada tiga: muwarrits (yang wafat), warits (ahli waris yang hidup), dan mauruts/tirkah (harta peninggalan).",cat:"Konsep Fikih Waris"},
+ {q:"Sebab kewarisan mushaharah adalah…",opts:["Hubungan darah","Hubungan perkawinan yang sah","Memerdekakan budak","Kesamaan daerah asal"],a:1,exp:"Mushaharah adalah hubungan karena perkawinan yang sah — dasar kewarisan suami dan istri.",cat:"Konsep Fikih Waris"},
+ {q:"Janin dalam kandungan dapat mewarisi apabila…",opts:["Sudah diberi nama","Lahir dalam keadaan hidup","Berusia tujuh bulan dalam kandungan","Ibunya menyetujui"],a:1,exp:"Syarat janin mewarisi: ia sudah ada dalam kandungan saat pewaris wafat dan dilahirkan dalam keadaan hidup (meski sesaat).",cat:"Konsep Fikih Waris"},
+ {q:"Hijab hirman berarti ahli waris…",opts:["Bagiannya berkurang","Gugur total dari kewarisan karena ada ahli waris yang lebih dekat","Menerima sisa harta","Berbagi rata dengan saudara"],a:1,exp:"Hijab hirman = terhalang sepenuhnya (mahjub), misalnya cucu terhalang oleh anak laki-laki. Berbeda dengan hijab nuqshan yang hanya mengurangi bagian.",cat:"Konsep Fikih Waris"},
+ {q:"Contoh hijab nuqshan adalah…",opts:["Kakek terhalang oleh ayah","Suami turun dari ½ menjadi ¼ karena ada anak","Saudara terhalang oleh anak laki-laki","Nenek terhalang oleh ibu"],a:1,exp:"Hijab nuqshan hanya mengurangi kadar bagian: suami ½ → ¼, istri ¼ → ⅛, ibu ⅓ → ⅙ bila ada keturunan.",cat:"Konsep Fikih Waris"},
+ {q:"Yang termasuk asobah bin nafsi adalah…",opts:["Anak perempuan bersama anak laki-laki","Saudari bersama anak perempuan","Anak laki-laki","Istri"],a:2,exp:"Asobah bin nafsi adalah kerabat laki-laki yang menjadi asobah dengan sendirinya, diawali anak laki-laki, cucu laki-laki, ayah, kakek, lalu saudara dan seterusnya.",cat:"Konsep Fikih Waris"},
+ {q:"Asobah ma'al ghair terjadi pada…",opts:["Anak perempuan bersama anak laki-laki","Saudari yang bersama anak perempuan atau cucu perempuan","Ayah bersama anak laki-laki","Ibu bersama ayah"],a:1,exp:"Saudari (kandung/seayah) menjadi asobah ma'al ghair — penerima sisa — karena keberadaan anak perempuan/cucu perempuan.",cat:"Konsep Fikih Waris"},
+ {q:"Nenek mendapat ⅙ apabila…",opts:["Ada ibu pewaris","Ibu pewaris tidak ada","Tidak ada anak","Pewaris laki-laki"],a:1,exp:"Nenek (dari ibu maupun dari ayah) mendapat ⅙ dan terhalang (mahjub) oleh ibu.",cat:"Konsep Fikih Waris"},
+ {q:"Saudara seibu dua orang atau lebih mendapat…",opts:["⅔ berbagi, laki-laki dua kali perempuan","⅓ berbagi rata, laki-laki sama dengan perempuan","½ berbagi rata","⅙ untuk setiap orang"],a:1,exp:"Saudara seibu: seorang = ⅙; dua orang atau lebih = ⅓ yang dibagi RATA per kepala tanpa membedakan laki-laki dan perempuan.",cat:"Konsep Fikih Waris"},
+ {q:"Cucu perempuan dari anak laki-laki, bila bersama tepat satu anak perempuan, mendapat…",opts:["½","⅔","⅙ sebagai pelengkap ⅔","Tidak mendapat apa-apa"],a:2,exp:"Satu anak perempuan mengambil ½; cucu perempuan mendapat ⅙ sebagai pelengkap (takmilah) hingga genap ⅔.",cat:"Konsep Fikih Waris"},
+ {q:"Saudari seayah bila bersama tepat satu saudari kandung mendapat…",opts:["⅙ sebagai pelengkap ⅔","½","⅔","Mahjub"],a:0,exp:"Satu saudari kandung mengambil ½; saudari seayah mendapat ⅙ sebagai pelengkap ⅔. Ia baru mahjub bila saudari kandung berjumlah dua atau lebih.",cat:"Konsep Fikih Waris"},
+ {q:"Kakek terhalang (mahjub) oleh…",opts:["Anak laki-laki","Ayah","Ibu","Saudara kandung"],a:1,exp:"Ayah lebih dekat kepada pewaris daripada kakek, sehingga keberadaan ayah menghalangi kakek sepenuhnya.",cat:"Konsep Fikih Waris"},
+ {q:"Saudara kandung terhalang oleh…",opts:["Ibu dan nenek","Anak laki-laki (dan cucu laki-laki) serta ayah","Istri","Saudara seibu"],a:1,exp:"Saudara terhalang oleh keturunan laki-laki (anak/cucu laki-laki) dan oleh ayah. Ibu tidak menghalangi saudara, hanya mengurangi bagian ibu sendiri bila saudara ≥ 2.",cat:"Konsep Fikih Waris"},
+ {q:"Asal masalah dalam perhitungan faraidh adalah…",opts:["Total harta dalam rupiah","KPK dari penyebut bagian-bagian dzawil furudh","Jumlah ahli waris","Saham ayah"],a:1,exp:"Asal masalah adalah kelipatan persekutuan terkecil (KPK) penyebut bagian, agar setiap bagian dapat dinyatakan sebagai saham bulat.",cat:"Konsep Fikih Waris"},
+ {q:"Tashih masalah bertujuan…",opts:["Menaikkan asal masalah karena aul","Menyesuaikan asal masalah agar saham setiap orang ahli waris menjadi bilangan bulat","Mengembalikan sisa kepada dzawil furudh","Menghitung wasiat"],a:1,exp:"Bila saham satu kelompok tidak habis dibagi jumlah orangnya, asal masalah dikalikan faktor tertentu (tashih) sehingga bagian per orang bulat.",cat:"Konsep Fikih Waris"},
+ {q:"Pada kasus musytarakah, saudara kandung…",opts:["Tetap tidak mendapat apa-apa","Ikut berbagi rata per kepala dalam ⅓ bagian saudara seibu","Mengambil seluruh sisa","Mendapat dua kali bagian saudara seibu"],a:1,exp:"Musytarakah: karena sisa untuk asobah habis, saudara kandung disetarakan dengan saudara seibu dan berbagi rata dalam ⅓ — laki-laki dan perempuan sama.",cat:"Konsep Fikih Waris"},
+ {q:"Susunan ahli waris pada kasus akdariyah adalah…",opts:["Istri, ibu, ayah, anak perempuan","Suami, ibu, kakek, dan satu saudari","Suami, ibu, ayah","Ibu dan satu anak perempuan"],a:1,exp:"Akdariyah: suami ½, ibu ⅓, satu saudari ½, kakek ⅙ — terjadi aul, lalu bagian saudari dan kakek digabung dan dibagi 2 : 1. Hasil akhir berbasis 27.",cat:"Konsep Fikih Waris"},
+ {q:"Munasakhat terjadi apabila…",opts:["Ahli waris menolak bagiannya","Seorang ahli waris wafat sebelum harta peninggalan dibagi","Pewaris wafat tanpa ahli waris","Ada janin dalam kandungan"],a:1,exp:"Munasakhat: kematian beruntun sebelum pembagian — bagian ahli waris yang wafat diteruskan kepada ahli warisnya sendiri melalui penyelesaian bertingkat.",cat:"Konsep Fikih Waris"},
+ {q:"Menurut jumhur, sisa harta pada radd TIDAK diberikan kepada…",opts:["Anak perempuan","Ibu","Suami atau istri","Saudari kandung"],a:2,exp:"Jumhur ulama: radd hanya untuk dzawil furudh selain pasangan. Bila hanya pasangan yang ada, sisanya diserahkan ke baitul mal.",cat:"Konsep Fikih Waris"},
+ {q:"Khuntha (berkelamin ganda yang belum jelas) dalam kewarisan diberi…",opts:["Bagian laki-laki penuh","Bagian yang lebih kecil antara perkiraan laki-laki dan perempuan, selisihnya ditangguhkan","Tidak diberi apa-apa selamanya","Bagian perempuan penuh"],a:1,exp:"Khuntha musykil diberi bagian terkecil dari dua perkiraan; selisihnya ditangguhkan sampai statusnya jelas.",cat:"Konsep Fikih Waris"},
+ {q:"Wasiat wajibah menurut KHI Pasal 209 diberikan kepada…",opts:["Anak kandung","Anak angkat dan orang tua angkat, maksimal ⅓","Tetangga terdekat","Saudara seibu"],a:1,exp:"KHI Pasal 209: anak angkat yang tidak menerima wasiat diberi wasiat wajibah maksimal ⅓; berlaku timbal balik dengan orang tua angkat.",cat:"Konsep Fikih Waris"},
+ {q:"Ahli waris pengganti dalam KHI Pasal 185 adalah…",opts:["Tetangga yang merawat pewaris","Anak dari ahli waris yang wafat lebih dahulu, menggantikan kedudukan orang tuanya","Ahli waris yang paling tua","Pasangan kedua"],a:1,exp:"Anak ahli waris yang meninggal lebih dahulu dari pewaris dapat menggantikan kedudukannya, dengan bagian tidak melebihi bagian ahli waris sederajat dengan yang diganti.",cat:"Konsep Fikih Waris"},
+ {q:"Ayah, bila ahli waris hanya ayah dan satu anak laki-laki, mendapat…",opts:["⅙ ditambah sisa","⅙ saja","⅓","Seluruh sisa"],a:1,exp:"Bersama keturunan laki-laki, ayah hanya dzawil furudh ⅙; sisa harta menjadi milik anak laki-laki sebagai asobah.",cat:"Konsep Fikih Waris"},
+ {q:"Ayah, bila keturunan hanya perempuan, mendapat…",opts:["⅙ saja","⅙ ditambah sisa sebagai asobah","⅓","Mahjub"],a:1,exp:"Bila keturunan hanya perempuan, ayah mengambil ⅙ sebagai furudh lalu menerima sisa harta sebagai asobah.",cat:"Konsep Fikih Waris"},
+ {q:"Dua anak perempuan atau lebih, tanpa anak laki-laki, mendapat…",opts:["½ berbagi","⅔ berbagi","⅓ berbagi","⅙ berbagi"],a:1,exp:"QS. An-Nisa' 11: dua anak perempuan atau lebih mendapat ⅔ yang dibagi rata di antara mereka.",cat:"Konsep Fikih Waris"},
+ {q:"Bila pewaris meninggalkan beberapa istri, mereka…",opts:["Masing-masing mendapat ¼ atau ⅛ penuh","Berbagi rata dalam satu bagian ¼ atau ⅛","Hanya istri pertama yang mewarisi","Berbagi menurut lama perkawinan"],a:1,exp:"Seluruh istri berbagi rata dalam SATU bagian furudh: ¼ bila tanpa keturunan, ⅛ bila ada keturunan.",cat:"Konsep Fikih Waris"},
+ {q:"Urutan prioritas asobah bin nafsi yang benar adalah…",opts:["Saudara → anak → ayah → paman","Anak/cucu laki-laki → ayah/kakek → saudara/keponakan → paman/sepupu","Paman → saudara → ayah → anak","Ayah → paman → anak → saudara"],a:1,exp:"Prioritas asobah mengikuti kedekatan: keturunan, lalu asal (ayah, kakek), lalu saudara dan keponakan, terakhir paman dan sepupu.",cat:"Konsep Fikih Waris"},
+ {q:"Pembagian waris secara kekeluargaan yang menyimpang dari faraidh setelah hak masing-masing diketahui disebut…",opts:["Aul","Tashaluh (perdamaian)","Radd","Hijab"],a:1,exp:"Setelah bagian faraidh setiap ahli waris diketahui, mereka boleh berdamai (tashaluh/ishlah) membagi dengan cara lain selama semua pihak cakap hukum dan ridha.",cat:"Konsep Fikih Waris"}
+]);
+
+/* ---------- generator soal hitungan berparameter ---------- */
+function FQ(q, benar, pengecoh, exp){ return { q:q, opts:[benar].concat(pengecoh), a:0, exp:exp, cat:"Hitungan Faraidh" }; }
+function ambilPengecoh(benarRp, calon){
+  var out = [];
+  for (var i = 0; i < calon.length && out.length < 3; i++){
+    var v = Math.round(calon[i]);
+    if (v !== Math.round(benarRp) && out.indexOf(v) < 0) out.push(v);
+  }
+  return out.map(fmtRp);
+}
+function rpQ(q, benarRp, calon, exp){ return FQ(q, fmtRp(benarRp), ambilPengecoh(benarRp, calon), exp); }
+function JT(x){ return x * 1000000; }
+var CALC = [];
+/* istri / suami */
+[240,480,360,720,960,120].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris wafat meninggalkan istri dan anak-anak. Harta bersih yang dibagi " + fmtRp(H) + ". Berapa bagian istri?", H/8, [H/4, H/3, H/2],
+    "Istri mendapat ⅛ karena ada keturunan (QS. An-Nisa' 12). Bagian istri = ⅛ × " + fmtRp(H) + " = " + fmtRp(H/8) + "."));
 });
-quizBox.addEventListener("click",function(e){
-  var b=e.target.closest(".opt");if(!b||b.disabled)return;
-  var qi=+b.dataset.q,oi=+b.dataset.o;
-  jawaban[qi]=oi;
-  var item=QUIZ[qi];
-  quizBox.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(x){
-    x.disabled=true;
-    if(+x.dataset.o===item.a)x.classList.add("correct");
-    else if(+x.dataset.o===oi)x.classList.add("wrong");
+[240,480,360,720].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris (perempuan) wafat meninggalkan suami dan seorang anak laki-laki. Harta bersih " + fmtRp(H) + ". Berapa bagian suami?", H/4, [H/2, H/8, H/3],
+    "Suami mendapat ¼ karena pewaris memiliki keturunan. Bagian suami = ¼ × " + fmtRp(H) + " = " + fmtRp(H/4) + "."));
+});
+[200,400,600,800].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris wafat tanpa keturunan, meninggalkan seorang istri. Harta bersih " + fmtRp(H) + ". Berapa bagian istri?", H/4, [H/8, H/2, H/3],
+    "Tanpa keturunan, istri mendapat ¼. Bagian istri = ¼ × " + fmtRp(H) + " = " + fmtRp(H/4) + "."));
+});
+[300,500,700,900].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris (perempuan) wafat tanpa keturunan, meninggalkan suami. Harta bersih " + fmtRp(H) + ". Berapa bagian suami?", H/2, [H/4, H/3, H/6],
+    "Tanpa keturunan, suami mendapat ½. Bagian suami = ½ × " + fmtRp(H) + " = " + fmtRp(H/2) + "."));
+});
+/* ibu */
+[180,270,360,450].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris wafat tanpa keturunan dan hanya memiliki satu saudara. Ahli waris: ibu dan ayah. Harta bersih " + fmtRp(H) + ". Berapa bagian ibu?", H/3, [H/6, H/4, H/2],
+    "Ibu mendapat ⅓ karena tidak ada keturunan dan saudara kurang dari dua. Bagian ibu = ⅓ × " + fmtRp(H) + " = " + fmtRp(H/3) + "."));
+});
+[240,360,480,600].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris wafat meninggalkan ibu dan seorang anak perempuan. Harta bersih " + fmtRp(H) + ". Berapa bagian ibu?", H/6, [H/3, H/4, H/8],
+    "Ibu turun menjadi ⅙ karena ada keturunan (hijab nuqshan). Bagian ibu = ⅙ × " + fmtRp(H) + " = " + fmtRp(H/6) + "."));
+});
+/* anak perempuan */
+[200,350,500].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris wafat meninggalkan satu anak perempuan dan seorang paman. Harta bersih " + fmtRp(H) + ". Berapa bagian anak perempuan?", H/2, [H/3, H/4, H/6],
+    "Anak perempuan tunggal tanpa anak laki-laki mendapat ½ sebagai dzawil furudh. Bagian = ½ × " + fmtRp(H) + " = " + fmtRp(H/2) + "."));
+});
+[300,450,600].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris wafat meninggalkan dua anak perempuan. Harta bersih " + fmtRp(H) + ". Berapa bagian SETIAP anak perempuan?", H/3, [H/2, H/4, H/6],
+    "Dua anak perempuan berbagi ⅔. Per orang = ⅔ ÷ 2 = ⅓ harta = ⅓ × " + fmtRp(H) + " = " + fmtRp(H/3) + "."));
+});
+/* asobah bil ghair */
+[[1,1,300],[1,2,400],[2,1,500],[1,3,500],[2,2,600],[3,1,700]].forEach(function(t){
+  var lk = t[0], pr = t[1], H = JT(t[2]), W = 2*lk + pr, perLk = 2*H/W, perPr = H/W;
+  CALC.push(rpQ("Pewaris wafat meninggalkan " + lk + " anak laki-laki dan " + pr + " anak perempuan (tanpa ahli waris lain). Harta bersih " + fmtRp(H) + ". Berapa bagian SETIAP anak laki-laki?", perLk, [perPr, H/2, H/3, H/4, H/6],
+    "Anak laki-laki dan perempuan menjadi asobah bil ghair dengan perbandingan 2 : 1. Total bobot = " + lk + "×2 + " + pr + "×1 = " + W + ". Per anak laki-laki = 2/" + W + " × " + fmtRp(H) + " = " + fmtRp(perLk) + "."));
+});
+/* ayah 1/6 + sisa */
+[240,360,480].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris wafat meninggalkan ayah dan satu anak perempuan. Harta bersih " + fmtRp(H) + ". Berapa total bagian ayah?", H/2, [H/6, H/3, H/4],
+    "Anak perempuan mengambil ½. Ayah mengambil ⅙ (furudh) ditambah sisa ⅓ sebagai asobah. Total ayah = ⅙ + ⅓ = ½ × " + fmtRp(H) + " = " + fmtRp(H/2) + "."));
+});
+/* wasiat */
+[300,450,600,900].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Harta pewaris setelah biaya jenazah dan hutang adalah " + fmtRp(H) + ". Berapa wasiat MAKSIMUM yang dapat dilaksanakan tanpa persetujuan ahli waris?", H/3, [H/2, H/4, H/6],
+    "Batas wasiat adalah ⅓ harta bersih. Maksimum = ⅓ × " + fmtRp(H) + " = " + fmtRp(H/3) + "."));
+});
+/* radd */
+[240,360,480].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris wafat hanya meninggalkan ibu dan satu anak perempuan. Harta bersih " + fmtRp(H) + ". Setelah radd, berapa bagian anak perempuan?", 3*H/4, [H/2, 2*H/3, 5*H/6],
+    "Furudh: anak perempuan ½ + ibu ⅙ = ⅔, sisa ⅓ dan tidak ada asobah sehingga berlaku radd sebanding ½ : ⅙ = 3 : 1. Anak perempuan = ¾ × " + fmtRp(H) + " = " + fmtRp(3*H/4) + "; ibu = ¼."));
+});
+[120,240].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Pewaris wafat hanya meninggalkan ibu dan satu anak perempuan. Harta bersih " + fmtRp(H) + ". Setelah radd, berapa bagian ibu?", H/4, [H/6, H/3, H/2],
+    "Furudh berjumlah ⅔ (anak perempuan ½, ibu ⅙); sisa ⅓ di-radd sebanding 3 : 1. Ibu = ¼ × " + fmtRp(H) + " = " + fmtRp(H/4) + "; anak perempuan = ¾."));
+});
+/* aul */
+[240,480].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Ahli waris: suami, ibu, dan dua saudari kandung. Harta bersih " + fmtRp(H) + ". Berapa bagian suami setelah aul?", 3*H/8, [H/2, H/4, H/3],
+    "Furudh: suami ½ + ibu ⅙ + dua saudari ⅔ = 8/6, terjadi aul: asal masalah 6 naik menjadi 8. Suami = 3/8 × " + fmtRp(H) + " = " + fmtRp(3*H/8) + "."));
+});
+CALC.push(FQ("Bagian-bagian: suami ½, dua saudari kandung ⅔, ibu ⅙ — jumlahnya 8/6. Karena aul, asal masalah 6 naik menjadi…", "8", ["6","7","9"],
+  "Aul menaikkan asal masalah sebesar jumlah pembilang bagian: 3 + 4 + 1 = 8, jadi asal masalah menjadi 8 dan semua bagian menyusut sebanding."));
+/* gharawain */
+[180,360,540].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Kasus gharawain: ahli waris hanya suami, ibu, dan ayah. Harta bersih " + fmtRp(H) + ". Berapa bagian ibu?", H/6, [H/3, H/4, H/9],
+    "Gharawain: suami ½, ibu mengambil ⅓ dari SISA (⅓ × ½ = ⅙), ayah menerima sisa ⅓. Ibu = ⅙ × " + fmtRp(H) + " = " + fmtRp(H/6) + "."));
+});
+CALC.push(rpQ("Kasus gharawain: ahli waris hanya suami, ibu, dan ayah. Harta bersih " + fmtRp(360) + ". Berapa bagian ayah?", JT(120), [JT(180), JT(60), JT(90)],
+  "Suami ½ = Rp180.000.000; ibu ⅓ dari sisa = ⅙ = Rp60.000.000; ayah menerima sisa = ⅓ × Rp360.000.000 = Rp120.000.000 (dua kali bagian ibu)."));
+/* saudara seibu */
+[360,720].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Ahli waris: suami, ibu, dan dua saudara seibu. Harta bersih " + fmtRp(H) + ". Berapa bagian SETIAP saudara seibu?", H/6, [H/3, H/12, H/4],
+    "Dua saudara seibu berbagi ⅓ secara rata. Per orang = ⅓ ÷ 2 = ⅙ × " + fmtRp(H) + " = " + fmtRp(H/6) + ". (Suami ½ dan ibu ⅙ menggenapkan harta.)"));
+});
+/* musytarakah */
+CALC.push(rpQ("Kasus musytarakah: suami, ibu, dua saudara seibu, dan satu saudara laki-laki kandung. Harta bersih " + fmtRp(360) + ". Berapa bagian saudara laki-laki kandung?", JT(40), [JT(60), JT(120), JT(30)],
+  "Musytarakah: ⅓ bagian saudara seibu (Rp120.000.000) dibagi RATA per kepala kepada 2 saudara seibu + 1 saudara kandung = 3 orang. Per orang = Rp120.000.000 ÷ 3 = Rp40.000.000."));
+CALC.push(rpQ("Kasus musytarakah: suami, ibu, dua saudara seibu, dan satu saudari kandung. Harta bersih " + fmtRp(540) + ". Berapa bagian saudari kandung?", JT(60), [JT(90), JT(180), JT(45)],
+  "Musytarakah: pool ⅓ = Rp180.000.000 dibagi rata kepada 3 kepala (2 seibu + 1 saudari kandung). Per orang = Rp180.000.000 ÷ 3 = Rp60.000.000."));
+CALC.push(rpQ("Kasus musytarakah: suami, ibu, tiga saudara seibu, dan satu saudara laki-laki kandung. Harta bersih " + fmtRp(480) + ". Berapa bagian SETIAP saudara seibu?", JT(40), [JT(80), JT(160), JT(30)],
+  "Musytarakah: pool ⅓ = Rp160.000.000 dibagi rata kepada 4 kepala (3 seibu + 1 saudara kandung). Per orang = Rp160.000.000 ÷ 4 = Rp40.000.000."));
+/* akdariyah */
+CALC.push(rpQ("Kasus akdariyah (suami, ibu, kakek, satu saudari kandung) dengan harta bersih " + fmtRp(270) + ". Berapa bagian kakek?", JT(80), [JT(90), JT(60), JT(40)],
+  "Akdariyah berbasis 27: suami 9/27 (Rp90.000.000), ibu 6/27 (Rp60.000.000), kakek 8/27, saudari 4/27. Kakek = 8/27 × Rp270.000.000 = Rp80.000.000."));
+CALC.push(rpQ("Kasus akdariyah (suami, ibu, kakek, satu saudari kandung) dengan harta bersih " + fmtRp(270) + ". Berapa bagian saudari kandung?", JT(40), [JT(80), JT(90), JT(60)],
+  "Akdariyah berbasis 27: saudari = 4/27 × Rp270.000.000 = Rp40.000.000 (bagian asalnya digabung dengan kakek lalu dibagi 2 : 1 untuk kakek)."));
+CALC.push(rpQ("Kasus akdariyah (suami, ibu, kakek, satu saudari kandung) dengan harta bersih " + fmtRp(540) + ". Berapa bagian suami?", JT(180), [JT(160), JT(120), JT(80)],
+  "Akdariyah berbasis 27: suami = 9/27 = ⅓ × Rp540.000.000 = Rp180.000.000."));
+/* muqasamah */
+CALC.push(rpQ("Ahli waris: kakek, satu saudara laki-laki kandung, dan satu saudari kandung (tanpa dzawil furudh lain). Harta bersih " + fmtRp(600) + ". Menurut muqasamah Syafi'iyah, berapa bagian kakek?", JT(240), [JT(200), JT(100), JT(300)],
+  "Pilihan kakek: muqasamah — bobot kakek 2 dari total 2+2+1 = 5 → ⅖ harta (Rp240.000.000), lebih besar dari ⅓ sisa (Rp200.000.000). Kakek mengambil yang terbesar: Rp240.000.000."));
+CALC.push(rpQ("Ahli waris: kakek dan dua saudara laki-laki kandung (tanpa dzawil furudh lain). Harta bersih " + fmtRp(300) + ". Berapa bagian kakek?", JT(100), [JT(150), JT(50), JT(75)],
+  "Muqasamah: bobot kakek 2 dari total 2+2+2 = 6 → ⅓ harta; pilihan ⅓ sisa juga ⅓. Kakek = ⅓ × Rp300.000.000 = Rp100.000.000."));
+/* nenek */
+[300,600].forEach(function(h){ var H = JT(h);
+  CALC.push(rpQ("Ibu pewaris telah wafat lebih dahulu. Ahli waris: nenek (ibu dari ibu) dan satu anak laki-laki. Harta bersih " + fmtRp(H) + ". Berapa bagian nenek?", H/6, [H/3, H/4, H/8],
+    "Nenek mendapat ⅙ karena ibu tidak ada; sisa harta untuk anak laki-laki sebagai asobah. Nenek = ⅙ × " + fmtRp(H) + " = " + fmtRp(H/6) + "."));
+});
+
+var BANK = CONCEPT.concat(CALC);
+while (BANK.length < 100){
+  var h = 150 + BANK.length * 30, H = JT(h);
+  BANK.push(rpQ("Harta pewaris setelah biaya jenazah dan hutang adalah " + fmtRp(H) + ". Berapa wasiat MAKSIMUM yang dapat dilaksanakan tanpa persetujuan ahli waris?", H/3, [H/2, H/4, H/6],
+    "Batas wasiat adalah ⅓ harta bersih. Maksimum = ⅓ × " + fmtRp(H) + " = " + fmtRp(H/3) + "."));
+}
+BANK = BANK.slice(0, 100);
+
+/* ---------- sesi latihan ---------- */
+function shuffleArr(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+var quizBox = document.getElementById("quizBox");
+var SESI = [], jawabanSesi = {}, tugasAktif = null, tugasCalon = null, sudahKirim = false;
+
+function setStatus(el, teks, ok){
+  el.textContent = teks || "";
+  el.className = "status-line " + (teks ? (ok ? "ok" : "err") : "");
+}
+var kodeStatus = document.getElementById("kodeStatus");
+
+document.getElementById("btnCekKode").addEventListener("click", function(){
+  var kode = document.getElementById("mKode").value.trim().toUpperCase();
+  tugasCalon = null;
+  if (!kode){ setStatus(kodeStatus, "Kode kosong — sesi berikutnya adalah latihan bebas tanpa pengiriman jawaban.", true); return; }
+  if (fbSiap()){
+    setStatus(kodeStatus, "Memeriksa kode…", true);
+    db.collection("tugas").doc(kode).get().then(function(d){
+      if (d.exists){ tugasCalon = kode; setStatus(kodeStatus, "Kode ditemukan: " + kode + (d.data().judul ? " — " + d.data().judul : "") + ". Isi nama, NIM, dan kelas, lalu mulai latihan.", true); }
+      else setStatus(kodeStatus, "Kode " + kode + " tidak ditemukan. Periksa kembali kode dari dosen.", false);
+    }).catch(function(){ setStatus(kodeStatus, "Pemeriksaan kode gagal — periksa koneksi internet.", false); });
+  } else {
+    setStatus(kodeStatus, "Koneksi ke Firebase gagal — periksa koneksi internet, lalu coba lagi.", false);
+  }
+});
+
+function mulaiLatihan(){
+  var kode = document.getElementById("mKode").value.trim().toUpperCase();
+  tugasAktif = null; sudahKirim = false;
+  if (kode){
+    var nama = document.getElementById("mNama").value.trim();
+    var nim = document.getElementById("mNim").value.trim();
+    var kelas = document.getElementById("mKelas").value.trim();
+    if (!nama || !nim || !kelas){ setStatus(kodeStatus, "Untuk mode tugas, nama lengkap, NIM, dan kelas wajib diisi.", false); return; }
+    if (tugasCalon !== kode){ setStatus(kodeStatus, "Tekan Periksa Kode terlebih dahulu untuk kode " + kode + ".", false); return; }
+    tugasAktif = kode;
+  }
+  SESI = shuffleArr(BANK.slice()).slice(0, 10).map(function(it){
+    var urutan = shuffleArr(it.opts.map(function(_, i){ return i; }));
+    return { q: it.q, exp: it.exp, cat: it.cat || "Faraidh", opts: urutan.map(function(i){ return it.opts[i]; }), a: urutan.indexOf(it.a) };
   });
-  var exp=document.getElementById("exp-"+qi);
-  exp.innerHTML=(oi===item.a?"<b>Benar.</b> ":"<b>Belum tepat.</b> ")+item.exp;
+  jawabanSesi = {};
+  quizBox.innerHTML = "";
+  SESI.forEach(function(item, qi){
+    var div = document.createElement("div"); div.className = "quiz-q";
+    var html = '<div class="qnum">Soal ' + (qi + 1) + " dari " + SESI.length + " · " + esc(item.cat) + "</div><h4>" + esc(item.q) + "</h4>";
+    item.opts.forEach(function(o, oi){ html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + "</button>"; });
+    html += '<div class="explain" id="exp-' + qi + '"></div>';
+    div.innerHTML = html; quizBox.appendChild(div);
+  });
+  document.getElementById("btnNilai").disabled = false;
+  document.getElementById("scoreBox").classList.remove("show");
+  document.getElementById("kirimStatus").textContent = "";
+  setStatus(kodeStatus, tugasAktif ? "Mode tugas (" + tugasAktif + "): jawaban dan skor akan terkirim otomatis setelah selesai." : "Latihan bebas dimulai — 10 soal acak.", true);
+  quizBox.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+document.getElementById("btnMulai").addEventListener("click", mulaiLatihan);
+
+quizBox.addEventListener("click", function(e){
+  var b = e.target.closest(".opt"); if (!b || b.disabled) return;
+  var qi = +b.dataset.q, oi = +b.dataset.o;
+  var item = SESI[qi]; if (!item) return;
+  jawabanSesi[qi] = oi;
+  quizBox.querySelectorAll('.opt[data-q="' + qi + '"]').forEach(function(x){
+    x.disabled = true;
+    if (+x.dataset.o === item.a) x.classList.add("correct");
+    else if (+x.dataset.o === oi) x.classList.add("wrong");
+  });
+  var exp = document.getElementById("exp-" + qi);
+  exp.innerHTML = (oi === item.a ? "<b>Benar.</b> " : "<b>Belum tepat.</b> Jawaban benar: <b>" + esc(item.opts[item.a]) + "</b>. ") + esc(item.exp);
   exp.classList.add("show");
 });
-document.getElementById("btnNilai").addEventListener("click",function(){
-  var benar=0,total=QUIZ.length;
-  QUIZ.forEach(function(item,qi){if(jawaban[qi]===item.a)benar++});
-  var box=document.getElementById("scoreBox");
-  document.getElementById("scoreText").textContent="Nilai: "+benar+" / "+total+" ("+Math.round(benar/total*100)+")";
-  document.getElementById("scoreMsg").textContent=benar===total?"Sempurna! Penguasaan materi faraidh-mu sudah sangat baik.":(benar>=total*0.7?"Bagus! Tinjau kembali soal yang belum tepat lewat penjelasan di tiap soal.":"Terus berlatih — baca lagi modul materi, lalu coba kerjakan studi kasus di kalkulator.");
-  box.classList.add("show");box.scrollIntoView({behavior:"smooth"});
+
+function kirimJawaban(skor){
+  var detail = SESI.map(function(it, i){
+    var pilih = jawabanSesi[i];
+    return { soal: it.q, dipilih: (pilih == null ? "(tidak dijawab)" : it.opts[pilih]), benar: pilih === it.a, kunci: it.opts[it.a] };
+  });
+  var rec = {
+    namaLengkap: document.getElementById("mNama").value.trim(),
+    nim: document.getElementById("mNim").value.trim(),
+    kelas: document.getElementById("mKelas").value.trim(),
+    kodeTugas: tugasAktif, jawaban: detail, skor: skor, totalSoal: SESI.length
+  };
+  var ks = document.getElementById("kirimStatus");
+  if (fbSiap()){
+    rec.timestamp = firebase.firestore.FieldValue.serverTimestamp();
+    db.collection("jawaban").add(rec).then(function(){
+      ks.textContent = "Jawaban terkirim ke dosen untuk kode tugas " + tugasAktif + ".";
+    }).catch(function(){ ks.textContent = "Pengiriman jawaban gagal — periksa koneksi internet."; });
+  } else {
+    ks.textContent = "Pengiriman jawaban gagal — koneksi ke Firebase tidak tersedia. Periksa koneksi internet.";
+  }
+}
+
+document.getElementById("btnNilai").addEventListener("click", function(){
+  if (!SESI.length) return;
+  var benar = 0;
+  SESI.forEach(function(item, qi){ if (jawabanSesi[qi] === item.a) benar++; });
+  var total = SESI.length;
+  var box = document.getElementById("scoreBox");
+  document.getElementById("scoreText").textContent = "Nilai: " + benar + " / " + total + " (" + Math.round(benar / total * 100) + ")";
+  document.getElementById("scoreMsg").textContent = benar === total ? "Sempurna! Penguasaan materi faraidh-mu sudah sangat baik." : (benar >= total * 0.7 ? "Bagus! Tinjau kembali soal yang belum tepat lewat penjelasan di tiap soal." : "Terus berlatih — baca lagi modul materi, lalu coba kerjakan studi kasus di kalkulator.");
+  document.getElementById("kirimStatus").textContent = "";
+  box.classList.add("show");
+  if (tugasAktif && !sudahKirim){ sudahKirim = true; kirimJawaban(benar); }
+  box.scrollIntoView({ behavior: "smooth" });
 });
-document.getElementById("btnUlang").addEventListener("click",function(){
-  jawaban={};
-  quizBox.querySelectorAll(".opt").forEach(function(x){x.disabled=false;x.classList.remove("correct","wrong")});
-  quizBox.querySelectorAll(".explain").forEach(function(x){x.classList.remove("show");x.innerHTML=""});
-  document.getElementById("scoreBox").classList.remove("show");
-  window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById("btnUlang").addEventListener("click", function(){ mulaiLatihan(); });
+
+/* ================================================================
+   TUGAS KELAS — PIN dosen (hash SHA-256), kode tugas, rekap.
+================================================================ */
+function sha256Hex(teks){
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+  });
+}
+function ambilPinHash(){
+  if (!fbSiap()) return Promise.reject(new Error("Firebase tidak tersedia"));
+  return db.collection("pengaturan").doc("pin-dosen").get().then(function(d){ return d.exists ? (d.data().hash || null) : null; });
+}
+function simpanPinHash(h){
+  if (!fbSiap()) return Promise.reject(new Error("Firebase tidak tersedia"));
+  return db.collection("pengaturan").doc("pin-dosen").set({ hash: h });
+}
+var pinMsg = document.getElementById("pinMsg");
+function tampilTugas(){
+  document.getElementById("pinCard").hidden = true;
+  document.getElementById("tugasContent").hidden = false;
+}
+function segarkanPinUI(){
+  document.getElementById("tugasContent").hidden = true;
+  document.getElementById("pinCard").hidden = false;
+  ambilPinHash().then(function(h){
+    if (h && sessionStorage.getItem("mm_pin_ok") === "1"){ tampilTugas(); return; }
+    document.getElementById("pinSetup").hidden = !!h;
+    document.getElementById("pinUnlock").hidden = !h;
+  }).catch(function(){ document.getElementById("pinSetup").hidden = false; document.getElementById("pinUnlock").hidden = true; });
+}
+function pinValid(p){ return /^\d{4,6}$/.test(p); }
+
+document.getElementById("btnBuatPin").addEventListener("click", function(){
+  var p1 = document.getElementById("pinBaru").value.trim();
+  var p2 = document.getElementById("pinBaru2").value.trim();
+  if (!pinValid(p1)){ setStatus(pinMsg, "PIN harus 4–6 digit angka.", false); return; }
+  if (p1 !== p2){ setStatus(pinMsg, "Kedua PIN tidak sama — ulangi.", false); return; }
+  sha256Hex(p1).then(simpanPinHash).then(function(){
+    sessionStorage.setItem("mm_pin_ok", "1");
+    setStatus(pinMsg, "", true); tampilTugas();
+  }).catch(function(){ setStatus(pinMsg, "Pembuatan PIN gagal — coba lagi.", false); });
 });
+document.getElementById("btnBukaPin").addEventListener("click", function(){
+  var p = document.getElementById("pinMasuk").value.trim();
+  ambilPinHash().then(function(h){
+    if (!h){ segarkanPinUI(); return null; }
+    return sha256Hex(p).then(function(hp){
+      if (hp === h){ sessionStorage.setItem("mm_pin_ok", "1"); document.getElementById("pinMasuk").value = ""; setStatus(pinMsg, "", true); tampilTugas(); }
+      else setStatus(pinMsg, "PIN salah — rekap tidak dibuka.", false);
+    });
+  }).catch(function(){ setStatus(pinMsg, "Pemeriksaan PIN gagal — coba lagi.", false); });
+});
+document.getElementById("btnKunci").addEventListener("click", function(){
+  sessionStorage.removeItem("mm_pin_ok");
+  segarkanPinUI();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("btnToggleGantiPin").addEventListener("click", function(){
+  var b = document.getElementById("gantiPinBox"); b.hidden = !b.hidden;
+});
+document.getElementById("btnGantiPin").addEventListener("click", function(){
+  var lama = document.getElementById("pinLama").value.trim();
+  var baru = document.getElementById("pinGantiBaru").value.trim();
+  var gm = document.getElementById("gantiPinMsg");
+  if (!pinValid(baru)){ setStatus(gm, "PIN baru harus 4–6 digit angka.", false); return; }
+  ambilPinHash().then(function(h){
+    return sha256Hex(lama).then(function(hl){
+      if (hl !== h){ setStatus(gm, "PIN lama salah — PIN tidak diganti.", false); return null; }
+      return sha256Hex(baru).then(simpanPinHash).then(function(){
+        document.getElementById("pinLama").value = ""; document.getElementById("pinGantiBaru").value = "";
+        setStatus(gm, "PIN berhasil diganti.", true);
+      });
+    });
+  }).catch(function(){ setStatus(gm, "Penggantian PIN gagal — coba lagi.", false); });
+});
+
+var tugasMsg = document.getElementById("tugasMsg");
+document.getElementById("btnBuatKode").addEventListener("click", function(){
+  var kode = document.getElementById("tKode").value.trim().toUpperCase();
+  var judul = document.getElementById("tJudul").value.trim();
+  if (!kode){ setStatus(tugasMsg, "Isi kode tugas terlebih dahulu.", false); return; }
+  if (fbSiap()){
+    db.collection("tugas").doc(kode).set({ kode: kode, judul: judul, dibuat: firebase.firestore.FieldValue.serverTimestamp() })
+      .then(function(){ setStatus(tugasMsg, "Kode tugas " + kode + " dibuat. Bagikan kode ini kepada mahasiswa.", true); })
+      .catch(function(){ setStatus(tugasMsg, "Pembuatan kode gagal — periksa koneksi internet.", false); });
+  } else {
+    setStatus(tugasMsg, "Pembuatan kode gagal — koneksi ke Firebase tidak tersedia. Periksa koneksi internet.", false);
+  }
+});
+
+var rekapMsg = document.getElementById("rekapMsg");
+function renderRekap(rows){
+  var el = document.getElementById("rekapList");
+  if (!rows.length){ el.innerHTML = '<div class="empty">Belum ada jawaban untuk kode ini.</div>'; return; }
+  el.innerHTML = rows.map(function(r){
+    var waktu = "";
+    try { waktu = r.timestamp && r.timestamp.toDate ? r.timestamp.toDate().toLocaleString("id-ID") : (r.waktu ? new Date(r.waktu).toLocaleString("id-ID") : ""); } catch (e) {}
+    var det = (r.jawaban || []).map(function(j, i){
+      return "<li>" + esc(j.soal) + "<br/>Jawaban: <b>" + esc(j.dipilih) + "</b> " + (j.benar ? "✓" : "✗ — kunci: " + esc(j.kunci)) + "</li>";
+    }).join("");
+    return '<div class="rekap-item"><div class="rhead"><b>' + esc(r.namaLengkap) + '</b><span class="rmeta">NIM ' + esc(r.nim) + " · Kelas " + esc(r.kelas) + (waktu ? " · " + esc(waktu) : "") + '</span><span class="rskor">Skor ' + r.skor + "/" + r.totalSoal + "</span></div>" +
+      "<details><summary>Rincian jawaban</summary><ul>" + det + "</ul></details></div>";
+  }).join("");
+}
+document.getElementById("btnRekap").addEventListener("click", function(){
+  var kode = document.getElementById("rKode").value.trim().toUpperCase();
+  if (!kode){ setStatus(rekapMsg, "Isi kode tugas untuk menampilkan rekapnya.", false); return; }
+  setStatus(rekapMsg, "Memuat rekap kode " + kode + "…", true);
+  if (fbSiap()){
+    db.collection("jawaban").where("kodeTugas", "==", kode).get().then(function(snap){
+      var rows = [];
+      snap.forEach(function(d){ rows.push(d.data()); });
+      rows.sort(function(a, b){
+        var ta = a.timestamp && a.timestamp.toDate ? a.timestamp.toDate().getTime() : 0;
+        var tb = b.timestamp && b.timestamp.toDate ? b.timestamp.toDate().getTime() : 0;
+        return tb - ta;
+      });
+      setStatus(rekapMsg, rows.length + " jawaban untuk kode " + kode + ".", true);
+      renderRekap(rows);
+    }).catch(function(){ setStatus(rekapMsg, "Pemuatan rekap gagal — periksa koneksi internet.", false); });
+  } else {
+    setStatus(rekapMsg, "Pemuatan rekap gagal — koneksi ke Firebase tidak tersedia. Periksa koneksi internet.", false);
+  }
+});
+segarkanPinUI();
 
 /* ================= pemeriksa pembaruan =================
    Saat aplikasi dibuka, versi terpasang dibandingkan dengan rilis
    terbaru di GitHub (sumber resmi APK & web app). Bila ada versi
    lebih baru, banner pembaruan tampil dengan tombol unduh APK. */
-var APP_VERSION="1.0.3";
+var APP_VERSION="2.0.0";
 document.getElementById("appVersion").textContent=APP_VERSION;
 function cmpVer(a,b){
   var pa=String(a).split("."),pb=String(b).split(".");
@@ -1119,7 +1598,7 @@ function checkUpdate(manual){
             if(/\.apk$/i.test(d.assets[i].name)){url=d.assets[i].browser_download_url;break}
           }
         }
-        document.getElementById("updateText").textContent="Mizan Waris versi "+latest+" sudah dirilis — Anda memakai versi "+APP_VERSION+". Unduh versi terbaru agar perbaikan dan materi terkini tampil di aplikasi Anda.";
+        document.getElementById("updateText").textContent="Mizan Mawaris versi "+latest+" sudah dirilis — Anda memakai versi "+APP_VERSION+". Unduh versi terbaru agar perbaikan dan materi terkini tampil di aplikasi Anda.";
         document.getElementById("updateLink").href=url;
         document.getElementById("updateBanner").hidden=false;
         if(manual)statusEl.textContent="Versi "+latest+" tersedia — lihat pemberitahuan di bagian atas halaman.";
