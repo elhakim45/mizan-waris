@@ -33,18 +33,24 @@
       h1,h2,h3,.serif{font-family:"Lora",Georgia,serif}
       .wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
       /* ---------- header ---------- */
-      header.hero{padding:30px 0 8px}
-      .hero .kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-      .hero h1{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.15;margin:.35rem 0 .5rem;color:var(--green-deep)}
-      .hero p.lede{max-width:640px;color:var(--ink-soft);margin:0;font-size:1.02rem}
+      header.hero{background:var(--green-deep);color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 24px 20px;margin-top:20px}
+      @media (prefers-color-scheme: dark){header.hero{background:#0d2c20}}
+      .ums-logo{display:block;height:58px;width:auto;max-width:100%;margin-bottom:16px}
+      @media (max-width:560px){.ums-logo{height:46px}header.hero{padding:20px 16px 16px}}
+      .hero .kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e9c877}
+      .hero h1{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.15;margin:.35rem 0 0;color:#fff}
+      .hero p.lede{max-width:640px;color:rgba(255,255,255,.88);margin:14px 0 0;font-size:1.02rem}
+      .lab-note{margin:14px 0 0;max-width:720px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:11px 14px;font-size:.9rem;color:#fff}
+      .lab-note strong{font-weight:800}
       .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
       .chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600;color:var(--ink-soft)}
       .chip b{color:var(--ink)}
       /* ---------- tabs ---------- */
       nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 10px;margin-top:14px}
       .tabs-in{display:flex;gap:8px;padding-bottom:2px}
-      @media(max-width:640px){.tabs-in{flex-wrap:wrap}.tab-btn{flex:1 1 42%;padding:10px 8px;font-size:.9rem}}
-      .tab-btn{flex:1 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;min-height:44px;transition:background .15s,color .15s,border-color .15s}
+      @media(max-width:860px){.tabs-in{display:grid;grid-template-columns:1fr 1fr}.tab-btn{width:100%;min-height:48px;padding:11px 8px}}
+      @media(max-width:380px){.tab-btn{font-size:.86rem;padding:10px 6px}}
+      .tab-btn{flex:1 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;min-height:44px;white-space:nowrap;min-width:0;transition:background .15s,color .15s,border-color .15s}
       .tab-btn[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
       @media (prefers-color-scheme: dark){.tab-btn[aria-selected="true"]{color:#0d130e}}
       section.panel{display:none}
@@ -190,6 +196,55 @@
         .kasus-table td.kasus-aksi{padding-top:10px}
         .kasus-table td.kasus-aksi .preset-btn{width:100%;text-align:center}
       }
+      /* ---------- telepon: kartu hasil, target sentuh besar, anti-luber ---------- */
+      @media(max-width:640px){
+        .wrap{padding:0 12px 56px}
+        header.hero{padding-top:22px}
+        .card{padding:16px}
+        .quiz-q{padding:16px}
+        fieldset{padding:12px 12px 14px}
+        .module>summary{padding:16px}
+        .module>summary>span{min-width:0}
+        .module .body{padding:2px 16px 18px}
+        /* ringkasan angka: muat tanpa meluber */
+        .summary-grid{gap:8px}
+        .stat{padding:10px 12px}
+        .stat .v{font-size:.95rem}
+        /* diagram batang lebih ramping */
+        .bar-row{grid-template-columns:minmax(84px,118px) 1fr auto;gap:8px;font-size:.85rem}
+        /* stepper & pilihan jawaban: target sentuh besar, selebar layar */
+        .stepper{gap:8px}
+        .stepper button{width:44px;height:44px}
+        .opt{padding:14px 16px;min-height:52px;font-size:1rem;margin-top:10px}
+        /* tombol aksi selebar layar, bertumpuk */
+        .btn-row{flex-direction:column;align-items:stretch}
+        .btn-row .btn{width:100% !important}
+        /* banner pembaruan */
+        .update-banner .ub-text{min-width:0}
+        .update-banner .ub-actions{width:100%}
+        .update-banner .ub-btn{flex:1;text-align:center}
+        /* rekap dosen bertumpuk rapi */
+        .rekap-item{padding:12px 14px}
+        .rekap-item .rhead b,.rekap-item .rmeta{overflow-wrap:anywhere}
+        .rekap-item summary{padding:6px 0}
+        .rekap-item ul{overflow-wrap:anywhere}
+        /* tabel hasil faraidh & tabel materi: kartu bertumpuk, bukan tabel lebar */
+        table.data{font-size:.9rem}
+        table.data.hasil-table thead,table.data.furudh-table thead{display:none}
+        table.data.hasil-table,table.data.hasil-table tbody,
+        table.data.furudh-table,table.data.furudh-table tbody{display:block;width:100%}
+        table.data.hasil-table tr,table.data.furudh-table tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px 12px;margin:0 0 10px}
+        table.data.hasil-table tr:last-child,table.data.furudh-table tr:last-child{margin-bottom:2px}
+        table.data.hasil-table td,table.data.furudh-table td{border-bottom:none;text-align:left}
+        table.data.hasil-table td{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:5px 0}
+        table.data.hasil-table td::before{content:attr(data-label);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding-top:3px;flex:0 0 auto}
+        table.data.hasil-table td .hv{text-align:right}
+        table.data.hasil-table td:first-child,table.data.furudh-table td:first-child{display:block;padding:2px 0 7px;margin-bottom:5px;border-bottom:1px dashed var(--line)}
+        table.data.hasil-table td:first-child::before{content:none}
+        table.data.furudh-table td{display:block;padding:3px 0}
+        table.data.furudh-table td:nth-child(2)::before{content:"Bagian";display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1px}
+        table.data.furudh-table td:nth-child(3)::before{content:"Syarat";display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1px}
+      }
     </style>
   </head>
   <body>
@@ -203,9 +258,11 @@
       </div>
 
       <header class="hero">
+        <img class="ums-logo" src="data:image/png;base64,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" alt="Logo Universitas Muhammadiyah Surakarta (UMS)" width="1024" height="400" />
         <div class="kicker">Mizan Mawaris · Media Pembelajaran Fikih Waris</div>
         <h1>Mizan Mawaris</h1>
         <p class="lede">Pelajari asas, rukun, dan bagian setiap ahli waris, lalu latih perhitungan faraidh langkah demi langkah — lengkap dengan hijab, asobah, aul, radd, dan kasus-kasus khusus.</p>
+        <p class="lab-note"><strong>Simulator Lab.</strong> Aplikasi ini adalah Simulator Lab yang digunakan untuk mata kuliah Fikih Waris (HES3221250) di Program Studi Hukum Ekonomi Syariah, Universitas Muhammadiyah Surakarta (UMS).</p>
         <div class="meta">
           <span class="chip">Mata Kuliah <b>Fikih Waris</b></span>
           <span class="chip">Kode <b>HES3221250</b></span>
@@ -290,7 +347,7 @@
           </summary>
           <div class="body">
             <p><b>Dzawil furudh</b> adalah ahli waris yang bagiannya telah ditentukan secara pasti dalam Al-Qur'an: ½, ¼, ⅛, ⅔, ⅓, dan ⅙. Tabel berikut adalah rujukan utama saat menghitung — kalkulator pada aplikasi ini menerapkannya secara otomatis.</p>
-            <table class="data">
+            <table class="data furudh-table">
               <thead><tr><th>Ahli Waris</th><th>Bagian</th><th>Syarat</th></tr></thead>
               <tbody>
                 <tr><td><b>Suami</b></td><td><span class="frac">½</span> / <span class="frac">¼</span></td><td>½ bila pewaris tidak punya keturunan; ¼ bila ada anak/cucu dari anak laki-laki.</td></tr>
@@ -585,7 +642,7 @@
       <footer>
         <p><b>Mizan Mawaris</b> — media pembelajaran mata kuliah Fikih Waris (HES3221250), Program Studi Hukum Ekonomi Syariah, Universitas Muhammadiyah Surakarta. Dosen pengampu: Fauzul Hanif Noor Athief, Lc., M.Sc.</p>
         <p>Hasil kalkulator bersifat alat bantu belajar berdasarkan kaidah jumhur; untuk perkara nyata, konsultasikan kepada Pengadilan Agama atau ahli faraidh.</p>
-        <p class="ver-line">Versi aplikasi <b id="appVersion">1.0.2</b> · <button type="button" class="link-btn" id="btnCekUpdate">Periksa Pembaruan</button> <span id="updateStatus" aria-live="polite"></span></p>
+        <p class="ver-line">Versi aplikasi <b id="appVersion">2.0.1</b> · <button type="button" class="link-btn" id="btnCekUpdate">Periksa Pembaruan</button> <span id="updateStatus" aria-live="polite"></span></p>
       </footer>
     </div>
 
@@ -1031,7 +1088,7 @@ function renderHasil(out,harta){
     '<div class="stat"><div class="k">Harta Bersih Dibagi</div><div class="v">'+fmtRp(bersih)+'</div></div>'+
     '<div class="stat"><div class="k">Asal Masalah</div><div class="v">'+out.asal+'</div></div></div>';
   if(badges)html+='<div class="badge-row">'+badges+"</div>";
-  html+='<table class="data"><thead><tr><th>Ahli Waris</th><th>Bagian</th><th>Saham</th><th>Per Orang</th></tr></thead><tbody>';
+  html+='<table class="data hasil-table"><thead><tr><th>Ahli Waris</th><th>Bagian</th><th>Saham</th><th>Per Orang</th></tr></thead><tbody>';
   var rows=[];
   HEIRS.forEach(function(h){
     var r=out.res[h.id];
@@ -1044,12 +1101,12 @@ function renderHasil(out,harta){
     }
   });
   rows.forEach(function(x){
-    if(x.blocked){html+="<tr><td><b>"+x.h.name+"</b><br/><span class='tag red'>Mahjub</span></td><td>—</td><td>0</td><td>Rp0</td></tr>";return}
+    if(x.blocked){html+="<tr><td><b>"+x.h.name+"</b><br/><span class='tag red'>Mahjub</span></td><td data-label='Bagian'>—</td><td data-label='Saham'>0</td><td data-label='Per Orang'>Rp0</td></tr>";return}
     var modeTag=x.r.mode==="asobah"?'<span class="tag gold">Asobah</span>':(x.r.mode==="khusus"?'<span class="tag blue">Khusus</span>':(x.r.mode==="furudh+asobah"?'<span class="tag gold">Furudh + Asobah</span>':'<span class="tag">Furudh</span>'));
     html+="<tr><td><b>"+x.h.name+"</b>"+(counts[x.h.id]>1?" × "+counts[x.h.id]:"")+"<br/>"+modeTag+"</td>"+
-      "<td><span class='frac'>"+fstr(x.r.frac)+"</span><br/><span style='color:var(--ink-soft);font-size:.82rem'>"+(x.r.frac.n/x.r.frac.d*100).toFixed(2)+"%</span></td>"+
-      "<td>"+out.saham[x.h.id].grup+(counts[x.h.id]>1?"<br/><span style='color:var(--ink-soft);font-size:.82rem'>"+out.saham[x.h.id].per+"/orang</span>":"")+"</td>"+
-      "<td><span class='money'>"+fmtRp(x.perOrang)+"</span>"+(counts[x.h.id]>1?"<br/><span style='color:var(--ink-soft);font-size:.82rem'>total "+fmtRp(x.grupRp)+"</span>":"")+"</td></tr>";
+      "<td data-label='Bagian'><span class='hv'><span class='frac'>"+fstr(x.r.frac)+"</span><br/><span style='color:var(--ink-soft);font-size:.82rem'>"+(x.r.frac.n/x.r.frac.d*100).toFixed(2)+"%</span></span></td>"+
+      "<td data-label='Saham'><span class='hv'>"+out.saham[x.h.id].grup+(counts[x.h.id]>1?"<br/><span style='color:var(--ink-soft);font-size:.82rem'>"+out.saham[x.h.id].per+"/orang</span>":"")+"</span></td>"+
+      "<td data-label='Per Orang'><span class='hv'><span class='money'>"+fmtRp(x.perOrang)+"</span>"+(counts[x.h.id]>1?"<br/><span style='color:var(--ink-soft);font-size:.82rem'>total "+fmtRp(x.grupRp)+"</span>":"")+"</span></td></tr>";
   });
   html+="</tbody></table>";
   // diagram batang
@@ -1570,7 +1627,7 @@ segarkanPinUI();
    Saat aplikasi dibuka, versi terpasang dibandingkan dengan rilis
    terbaru di GitHub (sumber resmi APK & web app). Bila ada versi
    lebih baru, banner pembaruan tampil dengan tombol unduh APK. */
-var APP_VERSION="2.0.0";
+var APP_VERSION="2.0.1";
 document.getElementById("appVersion").textContent=APP_VERSION;
 function cmpVer(a,b){
   var pa=String(a).split("."),pb=String(b).split(".");

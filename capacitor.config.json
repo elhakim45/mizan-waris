@@ -1,1 +1,17 @@
-{"android":{"allowMixedContent":false},"appId":"com.elhakim45.mizanwaris","appName":"Mizan Waris","plugins":{"CapacitorHttp":{"enabled":true},"SplashScreen":{"backgroundColor":"#1b5e3b","launchShowDuration":800}},"webDir":"www"}
+{
+  "android": {
+    "allowMixedContent": false
+  },
+  "appId": "com.elhakim45.mizanwaris",
+  "appName": "Mizan Mawaris",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "SplashScreen": {
+      "backgroundColor": "#1b5e3b",
+      "launchShowDuration": 800
+    }
+  },
+  "webDir": "www"
+}
